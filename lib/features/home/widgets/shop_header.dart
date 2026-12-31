@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/app_scope.dart';
 import '../../../app/routes.dart';
+import '../../../core/links.dart';
 import '../../../core/theme/dimens.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/app_field.dart';
@@ -84,17 +85,22 @@ class ShopHeader extends StatelessWidget {
                         ],
                       ),
                     ),
-                    _Action(
-                      glyph: Icons.notifications_none_rounded,
-                      onTap: () {
-                        ScaffoldMessenger.of(context)
-                          ..clearSnackBars()
-                          ..showSnackBar(
-                            const SnackBar(content: Text('لا إشعارات جديدة.')),
-                          );
-                      },
-                    ),
-                    Gap.w8,
+                    /* The shop sends no notifications yet, so no bell. */
+                    if (!onIphone) ...[
+                      _Action(
+                        glyph: Icons.notifications_none_rounded,
+                        onTap: () {
+                          ScaffoldMessenger.of(context)
+                            ..clearSnackBars()
+                            ..showSnackBar(
+                              const SnackBar(
+                                content: Text('لا إشعارات جديدة.'),
+                              ),
+                            );
+                        },
+                      ),
+                      Gap.w8,
+                    ],
                     _Action(
                       glyph: shopper == null
                           ? Icons.login_rounded

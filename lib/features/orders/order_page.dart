@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/routes.dart';
 import '../../core/format/dates.dart';
 import '../../core/format/money.dart';
+import '../../core/links.dart';
 import '../../core/theme/dimens.dart';
 import '../../core/widgets/page_crown.dart';
 import '../../core/theme/palette.dart';
@@ -12,6 +13,7 @@ import '../../core/widgets/empty_note.dart';
 import '../../app/app_scope.dart';
 import '../../core/widgets/loader.dart';
 import '../../data/models/order.dart';
+import '../../data/store/identity_store.dart';
 import '../basket/widgets/totals_card.dart';
 import 'orders_page.dart';
 import 'widgets/order_road.dart';
@@ -188,19 +190,27 @@ class _Order extends StatelessWidget {
             padding: Metric.pagePad,
             child: Column(
               children: [
-                OutlinedButton.icon(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context)
-                      ..clearSnackBars()
-                      ..showSnackBar(
-                        const SnackBar(
-                          content: Text('سنتواصل معك بخصوص هذا الطلب.'),
-                        ),
-                      );
-                  },
-                  icon: const Icon(Icons.support_agent_outlined, size: 18),
-                  label: const Text('تواصل بخصوص الطلب'),
-                ),
+                /* On iPhone it rings the shop, so it needs a number to ring. */
+                if (!onIphone || ShopBadge.instance.phone.isNotEmpty)
+                  OutlinedButton.icon(
+                    onPressed: () {
+                      if (onIphone) {
+                        Links.call(context, ShopBadge.instance.phone);
+
+                        return;
+                      }
+
+                      ScaffoldMessenger.of(context)
+                        ..clearSnackBars()
+                        ..showSnackBar(
+                          const SnackBar(
+                            content: Text('سنتواصل معك بخصوص هذا الطلب.'),
+                          ),
+                        );
+                    },
+                    icon: const Icon(Icons.support_agent_outlined, size: 18),
+                    label: const Text('تواصل بخصوص الطلب'),
+                  ),
                 if (order.standing.step >= order.standing.steps &&
                     !order.wentWrong) ...[
                   Gap.h12,

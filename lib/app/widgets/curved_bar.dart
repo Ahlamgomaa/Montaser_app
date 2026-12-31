@@ -1,5 +1,8 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
+import '../../core/links.dart';
 import '../../core/theme/dimens.dart';
 import '../../core/theme/palette.dart';
 
@@ -75,8 +78,15 @@ class CurvedBar extends StatelessWidget {
   /// bar of its own — the buy button, the checkout button — sits behind this
   /// one unless it moves up by exactly this much, and a number copied into
   /// three files is a number that will be right in two of them.
-  static double roomFor(BuildContext context) =>
-      bar + MediaQuery.viewPaddingOf(context).bottom;
+  ///
+  /// On an iPhone the shell's scaffold has already taken the home indicator out
+  /// of the view padding by the time a page inside a tab asks, so the answer
+  /// came out short and the buy button sat behind the bar. The padding the
+  /// scaffold hands down is the full height it covers, circle included.
+  static double roomFor(BuildContext context) {
+    final room = bar + MediaQuery.viewPaddingOf(context).bottom;
+    return onIphone ? max(room, MediaQuery.paddingOf(context).bottom) : room;
+  }
 
   @override
   Widget build(BuildContext context) {
