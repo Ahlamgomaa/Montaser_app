@@ -225,7 +225,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                   setState(() => _agreed = next),
                             ),
                             /* What is being agreed to, a tap away. */
-                            if (onIphone) const PolicyLinks(),
+                            const PolicyLinks(),
                             Gap.h16,
                             FilledButton(
                               onPressed: _working ? null : _register,

@@ -122,18 +122,16 @@ class AccountPage extends StatelessWidget {
                   onTap: () =>
                       _say(context, ShopBadge.instance.returnsPolicy),
                 ),
-              if (onIphone) ...[
-                _Row(
-                  glyph: Icons.privacy_tip_outlined,
-                  label: 'سياسة الخصوصية',
-                  onTap: () => Links.open(context, Links.privacy),
-                ),
-                _Row(
-                  glyph: Icons.description_outlined,
-                  label: 'الشروط والأحكام',
-                  onTap: () => Links.open(context, Links.terms),
-                ),
-              ],
+              _Row(
+                glyph: Icons.privacy_tip_outlined,
+                label: 'سياسة الخصوصية',
+                onTap: () => Links.open(context, Links.privacy),
+              ),
+              _Row(
+                glyph: Icons.description_outlined,
+                label: 'الشروط والأحكام',
+                onTap: () => Links.open(context, Links.terms),
+              ),
               _Row(
                 glyph: Icons.info_outline_rounded,
                 label: 'عن ${ShopBadge.instance.name}',

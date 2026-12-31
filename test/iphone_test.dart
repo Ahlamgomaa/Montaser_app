@@ -65,7 +65,7 @@ void main() {
     );
   }, variant: both);
 
-  testWidgets('sign-up links to the policies on iPhone', (tester) async {
+  testWidgets('sign-up links to the policies on both', (tester) async {
     await open(tester);
     AppRouter.router.push('/register');
     await settle(tester);
@@ -73,11 +73,7 @@ void main() {
     await tester.drag(find.byType(ListView).last, const Offset(0, -900));
     await settle(tester);
 
-    final expected = debugDefaultTargetPlatformOverride == TargetPlatform.iOS
-        ? findsOneWidget
-        : findsNothing;
-
-    expect(find.widgetWithText(TextButton, 'سياسة الخصوصية'), expected);
-    expect(find.widgetWithText(TextButton, 'الشروط والأحكام'), expected);
+    expect(find.widgetWithText(TextButton, 'سياسة الخصوصية'), findsOneWidget);
+    expect(find.widgetWithText(TextButton, 'الشروط والأحكام'), findsOneWidget);
   }, variant: both);
 }
