@@ -9,7 +9,7 @@ right to left.
 > المفضلة، السلة، إتمام الطلب ومتابعته — بالعربية ومن اليمين لليسار.
 
 The app is a client only. Prices, totals, stock, delivery charges and order
-status all come from the shop's Laravel API (`https://montasereg.com/api/v1`);
+status all come from the shop's Laravel API (`https://app.montasereg.com/api/v1`);
 the app never works them out itself, so it cannot disagree with the invoice.
 
 ---
@@ -105,7 +105,7 @@ The API address is picked in this order (`lib/data/api/api_config.dart`):
    flutter run --dart-define=LOCAL_API=true
    ```
 
-3. Otherwise, the live shop: `https://montasereg.com/api/v1`.
+3. Otherwise, the live shop: `https://app.montasereg.com/api/v1`.
 
 > ⚠️ With no options, **debug builds talk to the live shop too**. Accounts,
 > addresses and orders created while testing are real.

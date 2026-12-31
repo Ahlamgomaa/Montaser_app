@@ -35,7 +35,7 @@ class ApiConfig extends ChangeNotifier {
   /// is the *last* resort, not the first: a build define beats it, and an
   /// address somebody typed into the app beats both — so pointing a build at
   /// staging never means editing this file.
-  static const _shipped = 'https://montasereg.com/api/v1';
+  static const _shipped = 'https://app.montasereg.com/api/v1';
 
   /// Where it lives while somebody is building it.
   ///
