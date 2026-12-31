@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/app_scope.dart';
 import '../../app/routes.dart';
 import '../../core/format/dates.dart';
+import '../../core/links.dart';
 import '../../core/theme/dimens.dart';
 import '../../core/theme/palette.dart';
 import '../../core/widgets/page_crown.dart';
@@ -105,10 +106,12 @@ class AccountPage extends StatelessWidget {
                   glyph: Icons.support_agent_outlined,
                   label: 'تواصل معنا',
                   note: ShopBadge.instance.phone,
-                  onTap: () => _say(
-                    context,
-                    'اتصل بنا على ${ShopBadge.instance.phone}',
-                  ),
+                  onTap: () => onIphone
+                      ? Links.call(context, ShopBadge.instance.phone)
+                      : _say(
+                          context,
+                          'اتصل بنا على ${ShopBadge.instance.phone}',
+                        ),
                 ),
 
               /* And the promise, in the shop's own words rather than the app's. */
@@ -119,6 +122,18 @@ class AccountPage extends StatelessWidget {
                   onTap: () =>
                       _say(context, ShopBadge.instance.returnsPolicy),
                 ),
+              if (onIphone) ...[
+                _Row(
+                  glyph: Icons.privacy_tip_outlined,
+                  label: 'سياسة الخصوصية',
+                  onTap: () => Links.open(context, Links.privacy),
+                ),
+                _Row(
+                  glyph: Icons.description_outlined,
+                  label: 'الشروط والأحكام',
+                  onTap: () => Links.open(context, Links.terms),
+                ),
+              ],
               _Row(
                 glyph: Icons.info_outline_rounded,
                 label: 'عن ${ShopBadge.instance.name}',

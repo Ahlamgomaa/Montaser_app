@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/app_scope.dart';
 import '../../../app/routes.dart';
+import '../../../core/links.dart';
 import '../../../core/theme/dimens.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/app_field.dart';
@@ -69,6 +70,15 @@ class _DeleteAccountDialogState extends State<DeleteAccountDialog> {
               textAlign: TextAlign.center,
               style: context.type.bodySmall?.copyWith(color: colors.inkSoft),
             ),
+            if (onIphone) ...[
+              Gap.h8,
+              Text(
+                'نحتفظ ببيانات الطلبات والفواتير السابقة للمدة التي تتطلبها '
+                'الحسابات والقوانين.',
+                textAlign: TextAlign.center,
+                style: context.type.bodySmall?.copyWith(color: colors.inkSoft),
+              ),
+            ],
             Gap.h16,
             AppField(
               label: 'كلمة المرور',

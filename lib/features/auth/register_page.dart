@@ -6,6 +6,7 @@ import '../../app/app_scope.dart';
 import '../../data/models/catalogue.dart';
 import '../../data/api/api_failure.dart';
 import '../../app/routes.dart';
+import '../../core/links.dart';
 import '../../core/theme/dimens.dart';
 import '../../core/theme/palette.dart';
 import '../../core/widgets/app_field.dart';
@@ -223,6 +224,8 @@ class _RegisterPageState extends State<RegisterPage> {
                               onChanged: (next) =>
                                   setState(() => _agreed = next),
                             ),
+                            /* What is being agreed to, a tap away. */
+                            if (onIphone) const PolicyLinks(),
                             Gap.h16,
                             FilledButton(
                               onPressed: _working ? null : _register,

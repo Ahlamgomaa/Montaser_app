@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/routes.dart';
+import '../../../core/links.dart';
 import '../../../core/theme/dimens.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/brand_mark.dart';
@@ -132,6 +133,7 @@ class SignedOutPanel extends StatelessWidget {
 
         Gap.h8,
         _BrowseOn(),
+        if (onIphone) const PolicyLinks(),
       ],
     );
   }
