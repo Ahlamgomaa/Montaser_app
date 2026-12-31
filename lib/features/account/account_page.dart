@@ -70,7 +70,7 @@ class AccountPage extends StatelessWidget {
               _Row(
                 glyph: Icons.person_outline_rounded,
                 label: 'الملف الشخصي',
-                note: 'الاسم والبريد وكلمة المرور',
+                note: 'بياناتك وكلمة المرور وحذف الحساب',
                 onTap: () => context.push(Path.profile),
               ),
               _Row(
@@ -318,14 +318,18 @@ class _Group extends StatelessWidget {
               border: Border.all(color: colors.line),
             ),
             clipBehavior: Clip.antiAlias,
-            child: Column(
-              children: [
-                for (var at = 0; at < rows.length; at++) ...[
-                  if (at > 0)
-                    Divider(height: 1, indent: 56, color: colors.line),
-                  rows[at],
+            /* Its own Material, or the colour above hides the rows' ripple. */
+            child: Material(
+              type: MaterialType.transparency,
+              child: Column(
+                children: [
+                  for (var at = 0; at < rows.length; at++) ...[
+                    if (at > 0)
+                      Divider(height: 1, indent: 56, color: colors.line),
+                    rows[at],
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ],

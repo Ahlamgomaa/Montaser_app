@@ -227,6 +227,18 @@ class SessionStore extends ChangeNotifier {
     }
   }
 
+  /// Delete the account, and forget it here once the server has.
+  ///
+  /// No `finally`, unlike [signOut]: if the server refuses, the account is
+  /// still there and so is the session.
+  Future<void> deleteAccount({required String password}) async {
+    await _auth.deleteAccount(password: password);
+
+    _forget();
+    notifyListeners();
+    onSignedOut?.call();
+  }
+
   Future<void> updateProfile({
     required String name,
     String? email,

@@ -313,7 +313,6 @@ class _RegisterPageState extends State<RegisterPage> {
 
     final session = AppScope.session(context);
     final router = GoRouter.of(context);
-    final canPop = context.canPop();
 
     try {
       await session.register(
@@ -362,7 +361,12 @@ class _RegisterPageState extends State<RegisterPage> {
     setState(() => _working = false);
     _say('أهلاً بك يا ${_name.text.trim()}.');
 
-    canPop ? router.pop() : router.go(Path.account);
+    /*
+     * To the shop front, and by `go` rather than `pop`. Signing in makes the
+     * router re-run its guard, and that refresh puts back the page a `pop` has
+     * just taken off — which left a new customer looking at the form again.
+     */
+    router.go(Path.home);
   }
 
   void _say(String what) {

@@ -30,15 +30,16 @@ class SignInPage extends StatefulWidget {
   final String? from;
 
   /// Where to go once signed in: [from] when it is one of this app's own
-  /// paths, otherwise back, otherwise the account tab.
-  static void onwards(GoRouter router, String? from, {required bool canPop}) {
-    if (from != null && from.startsWith('/') && !from.startsWith('//')) {
-      router.go(from);
-    } else if (canPop) {
-      router.pop();
-    } else {
-      router.go(Path.account);
-    }
+  /// paths, otherwise the shop front.
+  ///
+  /// Always `go`, never `pop`. Signing in makes the router re-run its guard,
+  /// and that refresh puts back the page a `pop` has just taken off — which
+  /// left the customer looking at this form again, already signed in.
+  static void onwards(GoRouter router, String? from) {
+    final ours =
+        from != null && from.startsWith('/') && !from.startsWith('//');
+
+    router.go(ours ? from : Path.home);
   }
 
   @override
@@ -257,7 +258,6 @@ class _SignInPageState extends State<SignInPage> {
 
     final session = AppScope.session(context);
     final router = GoRouter.of(context);
-    final canPop = context.canPop();
 
     try {
       await session.signIn(
@@ -300,7 +300,7 @@ class _SignInPageState extends State<SignInPage> {
 
     setState(() => _working = false);
 
-    SignInPage.onwards(router, widget.from, canPop: canPop);
+    SignInPage.onwards(router, widget.from);
   }
 }
 
@@ -403,7 +403,6 @@ class _AlternativesState extends State<_Alternatives> {
 
     final session = AppScope.session(context);
     final router = GoRouter.of(context);
-    final canPop = context.canPop();
 
     await session.unlock();
 
@@ -415,7 +414,7 @@ class _AlternativesState extends State<_Alternatives> {
       /* The basket that was put away with the account, brought back with it. */
       AppScope.basket(context).load(force: true).catchError((Object _) {});
 
-      SignInPage.onwards(router, widget.from, canPop: canPop);
+      SignInPage.onwards(router, widget.from);
 
       return;
     }

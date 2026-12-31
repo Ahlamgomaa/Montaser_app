@@ -128,6 +128,16 @@ class AuthRepository {
     }
   }
 
+  /// Delete the account itself, on the server.
+  ///
+  /// The token is dropped only once the server has agreed. Unlike signing out,
+  /// a refusal here means the account still exists, and the customer must stay
+  /// signed in to it rather than believe it is gone.
+  Future<void> deleteAccount({required String password}) async {
+    await _api.delete(Api.me, body: {'password': password});
+    await _tokens.drop();
+  }
+
   /// Take the token out of the envelope and remember it, then hand back the
   /// customer it belongs to.
   Future<Shopper> _admit(Map<String, dynamic> envelope) async {
