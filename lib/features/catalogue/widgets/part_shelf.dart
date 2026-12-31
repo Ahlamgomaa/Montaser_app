@@ -104,11 +104,15 @@ class LivePartCard extends StatelessWidget {
      * filling a basket is the rudest moment an app has.
      */
     if (!AppScope.session(context).isSignedIn) {
-      final signedIn = await context.push<bool>(Path.signIn);
+      /* Told where they were, so signing in brings them back to it. */
+      context.push(
+        Uri(
+          path: Path.signIn,
+          queryParameters: {'from': GoRouterState.of(context).uri.toString()},
+        ).toString(),
+      );
 
-      if (signedIn != true || !context.mounted) {
-        return;
-      }
+      return;
     }
 
     try {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/app_scope.dart';
+import 'widgets/delete_account_dialog.dart';
 import 'widgets/password_sheet.dart';
 import '../../data/api/api_failure.dart';
 import '../../core/theme/dimens.dart';
@@ -131,6 +132,33 @@ class _ProfilePageState extends State<ProfilePage> {
                     onPressed: _signOutEverywhere,
                     icon: const Icon(Icons.devices_outlined, size: 18),
                     label: const Text('تسجيل الخروج من كل الأجهزة'),
+                  ),
+                  Gap.h32,
+                  Divider(height: 1, color: context.palette.line),
+                  Gap.h24,
+
+                  /*
+                   * Last, and in a section of its own. It sat under "sign out"
+                   * on the account tab, where a thumb aiming for one could
+                   * land on the other.
+                   */
+                  Text('حذف الحساب', style: context.type.titleSmall),
+                  Gap.h4,
+                  Text(
+                    'يُحذف حسابك نهائياً ولا يمكن استرجاعه.',
+                    style: context.type.bodySmall?.copyWith(
+                      color: context.palette.inkFaint,
+                    ),
+                  ),
+                  Gap.h12,
+                  OutlinedButton.icon(
+                    onPressed: () => DeleteAccountDialog.open(context),
+                    icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                    label: const Text('احذف حسابي'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: context.palette.danger,
+                      side: BorderSide(color: context.palette.danger),
+                    ),
                   ),
                 ],
               ),
