@@ -133,7 +133,7 @@ class SignedOutPanel extends StatelessWidget {
 
         Gap.h8,
         _BrowseOn(),
-        if (onIphone) const PolicyLinks(),
+        const PolicyLinks(),
       ],
     );
   }
